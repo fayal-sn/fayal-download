@@ -21,7 +21,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "Fayal Android v1.1.1 (Officiel)"
+          name: "Fayal Android v1.2.0 (Officiel)"
           body: |
             Application officielle **Fayal** pour Android (Sénégal — FCFA, compatible tous téléphones 32-bit & 64-bit) :
             - Recharge Woyofal Express avec Wave & Orange Money (copie auto du N° compteur)
@@ -31,3 +31,4 @@ jobs:
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
