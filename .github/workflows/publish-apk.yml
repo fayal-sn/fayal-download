@@ -1,0 +1,33 @@
+﻿name: Publish Fayal Android APK Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Fayal-Android.apk"
+      - ".github/workflows/publish-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Fayal Android v1.1.1 (Officiel)"
+          body: |
+            Application officielle **Fayal** pour Android (Sénégal — FCFA, compatible tous téléphones 32-bit & 64-bit) :
+            - Recharge Woyofal Express avec Wave & Orange Money (copie auto du N° compteur)
+            - Connexion Supabase en ligne + Budget mensuel, Rappels & Coffre codes 20 chiffres
+            - Signé avec le certificat officiel Fayal Sénégal (v2 + v3)
+          files: Fayal-Android.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
